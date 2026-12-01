@@ -1,1 +1,138 @@
-<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><link rel="shortcut icon" href="favicon.ico"><title>Start</title><link rel="stylesheet" type="text/css" href="style.css"></head><body><div class="container"><div class="right-container"><div class="head"><img src="citypop.gif" alt="nya" width="265px" height="200px"></div><div class="bookmarks"><div class="category"><div class="links"><li class="title">daily</li><li><a href="https://gmail.com">gmail</a></li><li><a href="https://twitter.com">twitter</a></li><li><a href="https://youtube.com">youtube</a></li><li><a href="https://gg.deals">gg.deals</a></li><li><a href="https://google.com">google</a></li></div></div><div class="category"><div class="links"><li class="title">misc</li><li><a href="https://web.app.flow.com.ar/">flow</a></li><li><a href="https://store.steampowered.com">steam</a></li><li><a href="https://getpocket.com/my-list">pocket</a></li><li><a href="https://postal.ninja/">postal ninja</a></li><li><a href="https://promiedos.com.ar/">promiedos</a></li></div></div><div class="category"><div class="links"><li class="title">edu</li><li><a href="https://mi.econ.uba.ar">miecon</a></li><li><a href="https://drive.google.com/drive/my-drive">drive</a></li><li><a href="https://pastelink.net/account/">pastelink</a></li><li><a href="https://keep.google.com/">keep</a></li><li><a href="https://catbox.moe/">catbox</a></li></div></div><div class="category"><div class="links"><li class="title">news</li><li><a href="https://anmtvla.com">anmtv</a></li><li><a href="https://nintendolife.com">nintenlife</a></li><li><a href="https://ole.com.ar">olé</a></li><li><a href="https://infobae.com">infobae</a></li><li><a href="https://lapaginamillonaria.com">lpm</a></li></div></div><div class="category"><div class="links"><li class="title">fun</li><li><a href="https://www.impuestito.ar/">impuestito</a></li><li><a href="https://reddit.com/r/argentina">r/argentina</a></li><li><a href="https://reddit.com/r/sbcgaming">r/sbcgaming</a></li><li><a href="https://discord.com/app">discord</a></li><li><a href="https://twitter.com">twitter</a></li></div></div><div class="category"><div class="links"><li class="title">kuroba</li><li><a href="https://boards.4channel.org/vrpg/">/vrpg/</a></li><li><a href="https://4chan.org/v">/v/</a></li><li><a href="https://4chan.org/g">/g/</a></li><li><a href="https://4chan.org/vr">/vr/</a></li><li><a href="https://4chan.org/vg">/vg/</a></li></div></div></div><div class="weather-container"><script>window.addEventListener("load",()=>{fetch("https://api.openweathermap.org/data/2.5/weather?q=Buenos%20Aires,AR&units=metric&appid=4d350b25a8b7f6ca376e4fb0a95cb5b8").then(e=>e.json()).then(e=>{let t=e.main.temp.toFixed(1),a=e.weather[0].description,r=`   Current weather: ${a}, ${t}\xb0C`,n=document.createElement("p");n.textContent=r,document.querySelector(".weather-container").appendChild(n)}).catch(e=>console.error(e))});</script></div></div></div></body><script>function changeImage(){var e=["citypop.webp","clouds.webp","cat.webp","waves.webp","rest.webp","guts.png","zelda.webp","zelda2.webp","bam1.png","kogecha1.webp"],a=Math.floor(Math.random()*e.length);document.querySelector(".head img").src=e[a]}window.onload=changeImage</script></html>
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+    <meta name="theme-color" content="#1E1E2E">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <link rel="shortcut icon" href="favicon.ico">
+    <link rel="apple-touch-icon" href="bam1.png">
+    <link rel="manifest" href="manifest.webmanifest">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <title>Start</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="app.js" defer></script>
+</head>
+<body>
+    <main class="container">
+        <header class="head">
+            <div class="clock-bar">
+                <span id="clock">--:--</span>
+                <span id="Date"></span>
+            </div>
+
+            <div class="hero-frame" id="hero-frame" title="Tocar para cambiar imagen">
+                <img id="hero-img" alt="Startpage art" width="265" height="200" decoding="async">
+                <button type="button" id="pin-btn" class="pin-btn" aria-label="Fijar imagen" aria-pressed="false">📌</button>
+            </div>
+            <script>
+                (() => {
+                    const imgs = ["citypop.webp","clouds.webp","cat.webp","waves.webp","rest.webp","guts.png","zelda.webp","zelda2.webp","bam1.png","kogecha1.webp"];
+                    const pinned = localStorage.getItem("sp_pinned_image");
+                    const chosen = pinned && imgs.includes(pinned) ? pinned : imgs[Math.floor(Math.random() * imgs.length)];
+                    const el = document.getElementById("hero-img");
+                    el.dataset.current = chosen;
+                    el.src = chosen;
+                })();
+            </script>
+        </header>
+
+        <section class="search-box" aria-label="Buscador">
+            <form id="search-form" class="search-row" autocomplete="off">
+                <input type="search" id="search-input" placeholder="Buscar... (ej: !y lo-fi)" enterkeyhint="search" aria-label="Término de búsqueda">
+                <button type="button" id="clear-btn" class="clear-btn" aria-label="Limpiar búsqueda">×</button>
+                <button type="submit" id="search-btn" aria-label="Buscar">🔍</button>
+            </form>
+            <div class="engine-chips" role="group" aria-label="Motor de búsqueda">
+                <button type="button" class="chip" data-engine="google">Google</button>
+                <button type="button" class="chip" data-engine="duckduckgo">DDG</button>
+                <button type="button" class="chip" data-engine="youtube">YouTube</button>
+                <button type="button" class="chip" data-engine="reddit">Reddit</button>
+                <button type="button" class="chip" data-engine="github">GitHub</button>
+                <button type="button" class="chip" data-engine="translate">Translate</button>
+            </div>
+        </section>
+
+        <section class="bookmarks" aria-label="Marcadores">
+            <div class="category">
+                <h2 class="category-title">daily ☀️</h2>
+                <ul class="links">
+                    <li><a href="https://gmail.com">gmail</a></li>
+                    <li><a href="https://twitter.com">twitter</a></li>
+                    <li><a href="https://youtube.com">youtube</a></li>
+                    <li><a href="https://gg.deals">gg.deals</a></li>
+                    <li><a href="https://google.com">google</a></li>
+                </ul>
+            </div>
+
+            <div class="category">
+                <h2 class="category-title">misc ⚙️</h2>
+                <ul class="links">
+                    <li><a href="https://web.app.flow.com.ar/">flow</a></li>
+                    <li><a href="https://store.steampowered.com">steam</a></li>
+                    <li><a href="https://getpocket.com/my-list">pocket</a></li>
+                    <li><a href="https://postal.ninja/">postal ninja</a></li>
+                    <li><a href="https://promiedos.com.ar/">promiedos</a></li>
+                </ul>
+            </div>
+
+            <div class="category">
+                <h2 class="category-title">edu 📚</h2>
+                <ul class="links">
+                    <li><a href="https://mi.econ.uba.ar">miecon</a></li>
+                    <li><a href="https://drive.google.com/drive/my-drive">drive</a></li>
+                    <li><a href="https://pastelink.net/account/">pastelink</a></li>
+                    <li><a href="https://keep.google.com/">keep</a></li>
+                    <li><a href="https://catbox.moe/">catbox</a></li>
+                </ul>
+            </div>
+
+            <div class="category">
+                <h2 class="category-title">news 📰</h2>
+                <ul class="links">
+                    <li><a href="https://anmtvla.com">anmtv</a></li>
+                    <li><a href="https://nintendolife.com">nintenlife</a></li>
+                    <li><a href="https://ole.com.ar">olé</a></li>
+                    <li><a href="https://infobae.com">infobae</a></li>
+                    <li><a href="https://lapaginamillonaria.com">lpm</a></li>
+                </ul>
+            </div>
+
+            <div class="category">
+                <h2 class="category-title">fun 🎮</h2>
+                <ul class="links">
+                    <li><a href="https://www.impuestito.ar/">impuestito</a></li>
+                    <li><a href="https://reddit.com/r/argentina">r/argentina</a></li>
+                    <li><a href="https://reddit.com/r/sbcgaming">r/sbcgaming</a></li>
+                    <li><a href="https://discord.com/app">discord</a></li>
+                </ul>
+            </div>
+
+            <div class="category">
+                <h2 class="category-title">kuroba 🍀</h2>
+                <ul class="links">
+                    <li><a href="https://boards.4channel.org/vrpg/">/vrpg/</a></li>
+                    <li><a href="https://4chan.org/v">/v/</a></li>
+                    <li><a href="https://4chan.org/g">/g/</a></li>
+                    <li><a href="https://4chan.org/vr">/vr/</a></li>
+                    <li><a href="https://4chan.org/vg">/vg/</a></li>
+                </ul>
+            </div>
+        </section>
+
+        <section class="widgets" aria-label="Información rápida">
+            <button type="button" id="weather-widget" class="widget-pill" title="Tocar para actualizar clima">☁️ Cargando clima...</button>
+            <button type="button" id="dolar-widget" class="widget-pill" title="Tocar para actualizar cotización" hidden></button>
+        </section>
+
+        <section class="notes-section" aria-label="Notas rápidas">
+            <button type="button" id="notes-toggle" class="notes-toggle" aria-expanded="false" aria-controls="notes-panel">📝 Notas rápidas</button>
+            <div id="notes-panel" class="notes-panel">
+                <textarea id="quick-notes" placeholder="Escribí tus notas rápidas acá..."></textarea>
+            </div>
+        </section>
+    </main>
+</body>
+</html>
