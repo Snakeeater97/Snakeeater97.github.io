@@ -35,9 +35,7 @@
     const STORAGE_KEYS = {
         pinnedImage: 'sp_pinned_image',
         engine: 'sp_search_engine',
-        notes: 'quickNotes',
-        notesOpen: 'sp_notes_open',
-        weatherCache: 'sp_weather_cache_v1',
+        weatherCache: 'sp_weather_cache_v2',
         dolarCache: 'sp_dolar_cache_v1'
     };
 
@@ -218,12 +216,13 @@
             const info = describeWmoCode(cur.weather_code);
             const temp = cur.temperature_2m.toFixed(1);
             const feels = Math.round(cur.apparent_temperature);
-            const label = `${info.emoji} ${info.text}, ${temp}°C (ST ${feels}°)`;
+            const label = `${info.emoji} ${temp}°C (${feels}°)`;
             el.textContent = label;
+            el.title = `${info.text} · Tocar para actualizar`;
             localStorage.setItem(STORAGE_KEYS.weatherCache, JSON.stringify({ ts: Date.now(), label }));
         } catch (_) {
-            if (!el.textContent || el.textContent.includes('Cargando')) {
-                el.textContent = '☁️ Sin conexión';
+            if (!el.textContent || el.textContent.includes('--')) {
+                el.textContent = '☁️ Offline';
             }
         }
     }
@@ -264,46 +263,6 @@
         }
     }
 
-    // --- Notas rápidas colapsables ---
-    function initNotes() {
-        const toggle = document.getElementById('notes-toggle');
-        const panel = document.getElementById('notes-panel');
-        const textarea = document.getElementById('quick-notes');
-        if (!toggle || !panel || !textarea) return;
-
-        textarea.value = localStorage.getItem(STORAGE_KEYS.notes) || '';
-
-        const syncState = () => {
-            const hasText = textarea.value.trim().length > 0;
-            toggle.classList.toggle('has-content', hasText);
-            toggle.textContent = panel.classList.contains('open')
-                ? '📝 Ocultar notas'
-                : hasText
-                    ? '📝 Notas rápidas •'
-                    : '📝 Notas rápidas';
-        };
-
-        if (localStorage.getItem(STORAGE_KEYS.notesOpen) === 'true') {
-            panel.classList.add('open');
-            toggle.setAttribute('aria-expanded', 'true');
-        }
-
-        toggle.addEventListener('click', () => {
-            const isOpen = panel.classList.toggle('open');
-            toggle.setAttribute('aria-expanded', String(isOpen));
-            localStorage.setItem(STORAGE_KEYS.notesOpen, String(isOpen));
-            syncState();
-            if (isOpen) textarea.focus();
-        });
-
-        textarea.addEventListener('input', () => {
-            localStorage.setItem(STORAGE_KEYS.notes, textarea.value);
-            syncState();
-        });
-
-        syncState();
-    }
-
     // --- Init ---
     document.addEventListener('DOMContentLoaded', () => {
         updateClock();
@@ -311,7 +270,6 @@
 
         initHeroImage();
         initSearch();
-        initNotes();
 
         loadWeather();
         loadDolar();

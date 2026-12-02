@@ -18,9 +18,15 @@
 <body>
     <main class="container">
         <header class="head">
-            <div class="clock-bar">
-                <span id="clock">--:--</span>
-                <span id="Date"></span>
+            <div class="top-bar">
+                <div class="clock-bar">
+                    <span id="clock">--:--</span>
+                    <span id="Date"></span>
+                </div>
+                <div class="widgets" aria-label="Información rápida">
+                    <button type="button" id="weather-widget" class="widget-pill" title="Tocar para actualizar clima">☁️ --°C</button>
+                    <button type="button" id="dolar-widget" class="widget-pill" title="Tocar para actualizar cotización" hidden></button>
+                </div>
             </div>
 
             <div class="hero-frame" id="hero-frame" title="Tocar para cambiar imagen">
@@ -119,18 +125,6 @@
                     <li><a href="https://4chan.org/vr">/vr/</a></li>
                     <li><a href="https://4chan.org/vg">/vg/</a></li>
                 </ul>
-            </div>
-        </section>
-
-        <section class="widgets" aria-label="Información rápida">
-            <button type="button" id="weather-widget" class="widget-pill" title="Tocar para actualizar clima">☁️ Cargando clima...</button>
-            <button type="button" id="dolar-widget" class="widget-pill" title="Tocar para actualizar cotización" hidden></button>
-        </section>
-
-        <section class="notes-section" aria-label="Notas rápidas">
-            <button type="button" id="notes-toggle" class="notes-toggle" aria-expanded="false" aria-controls="notes-panel">📝 Notas rápidas</button>
-            <div id="notes-panel" class="notes-panel">
-                <textarea id="quick-notes" placeholder="Escribí tus notas rápidas acá..."></textarea>
             </div>
         </section>
     </main>
